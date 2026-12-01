@@ -1,5 +1,8 @@
-export const dailyOccasions={any:'Будь-яка нагода',everyday:'Справи й повсякденні виходи',travel:'Місто й подорожі',feminine:'Вечеря й зустрічі',warm:'Відпочинок і прогулянки'};
-export const dailyWeather={warm:'Тепло й сухо',hot:'Спекотно',cool:'Прохолодно й сухо',cold:'Холодно й сухо',snow:'Сніг',rain:'Дощ або мокра сльота'};
+export function dailyLabels(t) {
+  const dailyOccasions={any:t('Any occasion', 'Будь-яка нагода'),everyday:t('Errands and everyday outings', 'Справи й повсякденні виходи'),travel:t('City and travel', 'Місто й подорожі'),feminine:t('Dinner and meetups', 'Вечеря й зустрічі'),warm:t('Leisure and walks', 'Відпочинок і прогулянки')};
+  const dailyWeather={warm:t('Warm and dry', 'Тепло й сухо'),hot:t('Hot', 'Спекотно'),cool:t('Cool and dry', 'Прохолодно й сухо'),cold:t('Cold and dry', 'Холодно й сухо'),snow:t('Snow', 'Сніг'),rain:t('Rain or wet slush', 'Дощ або мокра сльота')};
+  return { dailyOccasions, dailyWeather };
+}
 
 const pieceTitle=piece=>piece.review?.title??piece.name;
 const itemSeasons=piece=>piece.review?.seasons?.length?piece.review.seasons:piece.seasons;
@@ -69,7 +72,7 @@ const waterProtection=piece=>{
   return /\bwaterproof\b|водонепроникн/i.test(evidence)&&!/\bnot waterproof\b|без водозахисту|не водонепроникн/i.test(evidence);
 };
 
-function dailyProfile(book,outfit) {
+function dailyProfile(book,outfit,t) {
   const pieces=outfit.pieceIds.map(id=>book.itemById.get(id));
   const shoes=pieces.find(piece=>piece.slot==='footwear');
   if(!shoes) return [];
@@ -80,37 +83,38 @@ function dailyProfile(book,outfit) {
   const weather=outfit.weather??'';
   const layer=pieces.find(piece=>piece.slot==='top'&&piece.warmth>=3);
   const notes={};
-  if(seasons.includes('summer')&&!outer&&/тепл|спекот/i.test(weather)) {
-    notes.hot=`Взуття — ${pieceTitle(shoes)}. Залиш верх легким, якщо більшість часу будеш надворі.`;
+  if(seasons.includes('summer')&&!outer&&/тепл|спекот|warm|hot/i.test(weather)) {
+    notes.hot=`${t('Footwear', 'Взуття')} — ${pieceTitle(shoes)}. ${t('Keep the top light if you’ll spend most of the day outside.', 'Залиш верх легким, якщо більшість часу будеш надворі.')}`;
   }
-  if(seasons.some(season=>season!=='winter')&&!insulated&&!(outer?.warmth>=4&&layer)&&/тепл|м[’'ʼ]як/i.test(weather)) {
-    notes.warm=outer?`${pieceTitle(outer)} можна зняти в приміщенні.`:`${pieceTitle(shoes)} підійдуть для сухого покриття.`;
+  if(seasons.some(season=>season!=='winter')&&!insulated&&!(outer?.warmth>=4&&layer)&&/тепл|м[’'ʼ]як|warm|mild/i.test(weather)) {
+    notes.warm=outer?`${pieceTitle(outer)} ${t('can come off indoors.', 'можна зняти в приміщенні.')}`:`${pieceTitle(shoes)} ${t('work well on dry ground.', 'підійдуть для сухого покриття.')}`;
   }
-  if(seasons.some(season=>['spring','fall'].includes(season))&&closed&&!insulated&&(outer||layer)&&!/тепл.*веснян/i.test(outfit.occasion??'')) {
-    notes.cool=outer?`Верхній шар — ${pieceTitle(outer)}. Збережи його для частини маршруту надворі.`:
-      `${pieceTitle(layer)} дає теплий шар. Для тривалої прогулянки перевір, чи потрібна куртка.`;
+  if(seasons.some(season=>['spring','fall'].includes(season))&&closed&&!insulated&&(outer||layer)&&!/тепл.*веснян|warm.*spring/i.test(outfit.occasion??'')) {
+    notes.cool=outer?`${t('Outer layer', 'Верхній шар')} — ${pieceTitle(outer)}. ${t('Keep it on while you’re outside.', 'Збережи його для частини маршруту надворі.')}`:
+      `${pieceTitle(layer)} ${t('adds warmth. Bring a jacket if you’re planning a long walk.', 'дає теплий шар. Для тривалої прогулянки перевір, чи потрібна куртка.')}`;
   }
-  if(seasons.includes('winter')&&insulated&&shoes.category==='boot'&&/сух/i.test(weather)) {
-    notes.cold=`${pieceTitle(outer)} і ${pieceTitle(shoes)} для сухого холоду. На мокрому покритті потрібна інша пара.`;
+  if(seasons.includes('winter')&&insulated&&shoes.category==='boot'&&/сух|dry/i.test(weather)) {
+    notes.cold=`${pieceTitle(outer)} ${t('and', 'і')} ${pieceTitle(shoes)} ${t('work for dry cold. Choose different shoes for wet surfaces.', 'для сухого холоду. На мокрому покритті потрібна інша пара.')}`;
   }
   if(seasons.includes('winter')&&insulated&&shoes.category==='outdoor-shoes') {
-    notes.snow=`Взуття — ${pieceTitle(shoes)}. Верхній шар — ${pieceTitle(outer)}. Перевір зчеплення підошви на своєму маршруті.`;
+    notes.snow=`${t('Footwear', 'Взуття')} — ${pieceTitle(shoes)}. ${t('Outer layer', 'Верхній шар')} — ${pieceTitle(outer)}. ${t('Check your soles’ grip for your route.', 'Перевір зчеплення підошви на своєму маршруті.')}`;
   }
   if(closed&&outer&&waterProtection(shoes)&&waterProtection(outer)) {
-    notes.rain=`Водозахищений верх — ${pieceTitle(outer)}. Взуття — ${pieceTitle(shoes)}. Зважай на зчеплення підошви на мокрій поверхні.`;
+    notes.rain=`${t('Waterproof outer layer', 'Водозахищений верх')} — ${pieceTitle(outer)}. ${t('Footwear', 'Взуття')} — ${pieceTitle(shoes)}. ${t('Check your soles’ grip on wet surfaces.', 'Зважай на зчеплення підошви на мокрій поверхні.')}`;
   }
   return Object.entries(notes).map(([condition,note])=>({condition,note}));
 }
 
-export function dailySelections(book) {
+export function dailySelections(book,t) {
+  const { dailyOccasions, dailyWeather } = dailyLabels(t);
   const related={everyday:['scandi','travel','warm'],travel:['everyday','scandi','warm'],feminine:['scandi','everyday','warm'],warm:['travel','everyday','scandi']};
-  const weatherRows=book.outfits.flatMap(outfit=>dailyProfile(book,outfit).map(profile=>({...profile,outfit,pieceIds:outfit.pieceIds})));
+  const weatherRows=book.outfits.flatMap(outfit=>dailyProfile(book,outfit,t).map(profile=>({...profile,outfit,pieceIds:outfit.pieceIds})));
   return Object.fromEntries(Object.keys(dailyWeather).map(condition=>[condition,Object.fromEntries(Object.keys(dailyOccasions).map(occasion=>{
     const rows=weatherRows.filter(row=>row.condition===condition).map(row=>{
       const group=row.outfit.group;
       const exact=occasion==='any'||occasion===group;
       const close=(related[occasion]??[]).includes(group);
-      return {...row,exact,score:(exact?50:close?26:10)-(row.outfit.occasion?.includes('пляж')&&occasion!=='warm'?10:0)};
+      return {...row,exact,score:(exact?50:close?26:10)-(row.outfit.occasion?.includes(t('beach', 'пляж'))&&occasion!=='warm'?10:0)};
     });
     return [occasion,varied(rows,3).map(row=>({id:row.outfit.id,note:row.note,exact:row.exact}))];
   }))]));

@@ -1,30 +1,33 @@
 import { read } from './model.mjs';
 
-export const statuses = {
-  ALREADY_OWNED:'Уже є', ALTERNATIVE_OWNED:'Є заміна', VERIFY_AT_HOME:'Перевірити вдома',
-  HIGH_PRIORITY:'Високий пріоритет', OPTIONAL:'За бажанням', SKIP:'Пропустити'
-};
-export const tiers = {
-  multiplier:'Пріоритет 1 · Багато нових комбінацій', seasonal:'Пріоритет 2 · Для сезону',
-  accent:'Пріоритет 3 · Акценти', wait:'Зачекати до грудневого аудиту', skip:'Що не потрібно купувати'
-};
-export const matchLabels = {
-  exact:'Збіг за силуетом і функцією', functional:'Функціональний аналог', similar:'Стилістична альтернатива',
-  verify:'Потрібна перевірка', none:'Немає задокументованого аналога'
-};
-export const purchaseStates = {
-  interested:'Цікавить', owned:'Уже маю', purchased:'Придбано', rejected:'Відхилено', verification:'Перевірити вдома'
-};
-export const capsuleStates = {
-  wearable:'Повністю носибельна', proposed:'З можливим доповненням', preliminary:'Попередня'
-};
+export function seasonalLabels(t) {
+  const statuses = {
+    ALREADY_OWNED:t('Already owned', 'Уже є'), ALTERNATIVE_OWNED:t('Alternative owned', 'Є заміна'), VERIFY_AT_HOME:t('Check at home', 'Перевірити вдома'),
+    HIGH_PRIORITY:t('High priority', 'Високий пріоритет'), OPTIONAL:t('Optional', 'За бажанням'), SKIP:t('Skip', 'Пропустити')
+  };
+  const tiers = {
+    multiplier:t('Priority 1 · Creates many combinations', 'Пріоритет 1 · Багато нових комбінацій'), seasonal:t('Priority 2 · Seasonal', 'Пріоритет 2 · Для сезону'),
+    accent:t('Priority 3 · Accents', 'Пріоритет 3 · Акценти'), wait:t('Wait until the December audit', 'Зачекати до грудневого аудиту'), skip:t('What to skip', 'Що не потрібно купувати')
+  };
+  const matchLabels = {
+    exact:t('Match by shape and function', 'Збіг за силуетом і функцією'), functional:t('Functional equivalent', 'Функціональний аналог'), similar:t('Styling alternative', 'Стилістична альтернатива'),
+    verify:t('Needs checking', 'Потрібна перевірка'), none:t('No documented equivalent', 'Немає задокументованого аналога')
+  };
+  const purchaseStates = {
+    interested:t('Interested', 'Цікавить'), owned:t('I already own it', 'Уже маю'), purchased:t('Purchased', 'Придбано'), rejected:t('Rejected', 'Відхилено'), verification:t('Check at home', 'Перевірити вдома')
+  };
+  const capsuleStates = {
+    wearable:t('Ready to wear', 'Повністю носибельна'), proposed:t('With a possible addition', 'З можливим доповненням'), preliminary:t('Draft', 'Попередня')
+  };
+  return { statuses, tiers, matchLabels, purchaseStates, capsuleStates };
+}
 
-export async function loadSeasonal() {
+export async function loadSeasonal(readData = read) {
   const names={
     inventory:'lookbook-scan', lookbooks:'lookbooks', referenceItems:'lookbook-items', matches:'lookbook-matches',
     formulas:'lookbook-formulas', capsules:'capsules', purchases:'purchases', localPieces:'local-wardrobe', sources:'reference-sources'
   };
-  return Object.fromEntries(await Promise.all(Object.entries(names).map(async ([key,file])=>[key,await read(file)])));
+  return Object.fromEntries(await Promise.all(Object.entries(names).map(async ([key,file])=>[key,await readData(file)])));
 }
 
 export function outfitSuggestions(shopping, outfits, pieces, localPieces) {

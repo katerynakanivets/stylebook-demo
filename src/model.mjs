@@ -1,23 +1,27 @@
 import { readFile, readdir } from 'node:fs/promises';
 
 export const read = async name => JSON.parse(await readFile(`data/${name}.json`, 'utf8'));
-export const seasons = { spring:'Весна', summer:'Літо', fall:'Осінь', winter:'Зима' };
-export const groups = {
-  outer:'Верхній одяг', blazer:'Жакети', knit:'Трикотаж', shirt:'Сорочки й блузи',
-  tee:'Футболки', top:'Топи й боді', jeans:'Джинси', tailored:'Класичні та повсякденні брюки',
-  jogger:'Спортивні штани', skirt:'Спідниці', shorts:'Шорти', dress:'Сукні й комплекти',
-  shoe:'Взуття', bag:'Сумки', acc:'Аксесуари', active:'Спортивний і пляжний одяг', home:'Домашній одяг і білизна'
-};
-export const styles = { CORE:'Основа', POTENTIAL:'Потенціал', CASUAL:'Неформальне', REVIEW:'Приміряти й оцінити' };
-export const occasions = { everyday:'Щодня', travel:'Місто й подорожі', feminine:'Вечері й побачення', scandi:'Скандинавський шик', warm:'Весна й літо' };
-export const colors = {
-  white:['білий','#f9f8f4'], cream:['кремовий','#f1e7cf'], beige:['бежевий','#cdb99c'], brown:['коричневий','#795241'],
-  black:['чорний','#272527'], gray:['сірий','#66686b'], lightGray:['світло-сірий','#bfc0c2'],
-  blue:['синій','#54728d'], lightBlue:['блакитний','#b5ccd9'], navy:['темно-синій','#24364d'],
-  green:['зелений','#497256'], olive:['оливковий','#72734d'], yellow:['жовтий','#e9cc77'],
-  red:['червоний','#a84642'], wine:['бордовий','#703545'], pink:['рожевий','#cb98a6'], lightPurple:['бузковий','#b3a1c8'],
-  orange:['помаранчевий','#cd7549'], turquoise:['бірюзовий','#36958c'], silver:['сріблястий','#aeb5b9'], gold:['золотистий','#baa069']
-};
+export function modelLabels(t) {
+  const seasons = { spring:t('Spring', 'Весна'), summer:t('Summer', 'Літо'), fall:t('Fall', 'Осінь'), winter:t('Winter', 'Зима') };
+  const groups = {
+    outer:t('Outerwear', 'Верхній одяг'), blazer:t('Blazers', 'Жакети'), knit:t('Knitwear', 'Трикотаж'), shirt:t('Shirts and blouses', 'Сорочки й блузи'),
+    tee:t('T-shirts', 'Футболки'), top:t('Tops and bodysuits', 'Топи й боді'), jeans:t('Jeans', 'Джинси'), tailored:t('Dress and casual trousers', 'Класичні та повсякденні брюки'),
+    jogger:t('Joggers and leggings', 'Спортивні штани'), skirt:t('Skirts', 'Спідниці'), shorts:t('Shorts', 'Шорти'), dress:t('Dresses and sets', 'Сукні й комплекти'),
+    shoe:t('Footwear', 'Взуття'), bag:t('Bags', 'Сумки'), acc:t('Accessories', 'Аксесуари'), active:t('Activewear and swimwear', 'Спортивний і пляжний одяг'), home:t('Loungewear and underwear', 'Домашній одяг і білизна')
+  };
+  const styles = { CORE:t('Core', 'Основа'), POTENTIAL:t('Potential', 'Потенціал'), CASUAL:t('Casual', 'Неформальне'), REVIEW:t('Try on and review', 'Приміряти й оцінити') };
+  const occasions = { everyday:t('Everyday', 'Щодня'), travel:t('City and travel', 'Місто й подорожі'), feminine:t('Evenings and dates', 'Вечері й побачення'), scandi:t('Scandinavian style', 'Скандинавський шик'), warm:t('Spring and summer', 'Весна й літо') };
+  const colors = {
+    white:[t('white', 'білий'),'#f9f8f4'], cream:[t('cream', 'кремовий'),'#f1e7cf'], beige:[t('beige', 'бежевий'),'#cdb99c'], brown:[t('brown', 'коричневий'),'#795241'],
+    black:[t('black', 'чорний'),'#272527'], gray:[t('gray', 'сірий'),'#66686b'], lightGray:[t('light gray', 'світло-сірий'),'#bfc0c2'],
+    blue:[t('blue', 'синій'),'#54728d'], lightBlue:[t('light blue', 'блакитний'),'#b5ccd9'], navy:[t('navy', 'темно-синій'),'#24364d'],
+    green:[t('green', 'зелений'),'#497256'], olive:[t('olive', 'оливковий'),'#72734d'], yellow:[t('yellow', 'жовтий'),'#e9cc77'],
+    red:[t('red', 'червоний'),'#a84642'], wine:[t('burgundy', 'бордовий'),'#703545'], pink:[t('pink', 'рожевий'),'#cb98a6'], lightPurple:[t('lilac', 'бузковий'),'#b3a1c8'],
+    orange:[t('orange', 'помаранчевий'),'#cd7549'], turquoise:[t('turquoise', 'бірюзовий'),'#36958c'], silver:[t('silver', 'сріблястий'),'#aeb5b9'], gold:[t('gold', 'золотистий'),'#baa069']
+  };
+  return { seasons, groups, styles, occasions, colors };
+}
+
 const categoryGroups = {
   outer:['coat','jacket','vest'], blazer:['blazer'], knit:['knitwear','cardigan','sweater'],
   shirt:['shirt','blouse'], tee:['tshirt','polo'], top:['top','bodysuit','long-sleeve'],

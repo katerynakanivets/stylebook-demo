@@ -38,6 +38,14 @@
 .site-nav nav a[aria-current] { color:var(--ink);border-bottom-color:var(--accent);font-weight:650 }
 .site-nav a.nav-brand { letter-spacing:-.035em;color:var(--ink);font-size:clamp(1.07rem,2vw,1.55rem);line-height:1.2 }
 .nav-brand span { color:var(--clay) }
+.header-actions { display:flex;align-items:center;justify-self:end;gap:8px }
+.language-menu { position:relative }
+.language-menu summary { display:grid;place-items:center;min-width:42px;min-height:42px;cursor:pointer;border:1px solid var(--line);border-radius:6px;list-style:none }
+.language-menu summary::-webkit-details-marker { display:none }
+.language-menu summary:hover,.language-menu[open] summary { border-color:var(--accent);background:var(--surface) }
+.language-options { position:absolute;right:0;top:calc(100% + 6px);display:grid;min-width:136px;padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--surface);box-shadow:0 6px 18px #24150c1a }
+.language-options a { padding:9px 12px;border-radius:4px }
+.language-options a[aria-current],.language-options a:hover,.language-options a:focus-visible { background:var(--accent-wash) }
 .search-trigger { justify-self:end;display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 11px;background:transparent;border:1px solid var(--line);border-radius:6px;font-size:.85rem }
 .search-trigger:hover { border-color:var(--accent);background:var(--surface) }
 .search-trigger kbd { padding:2px 5px;color:var(--muted);background:var(--wash);font:inherit;font-size:.7rem;border-radius:5px }
@@ -263,7 +271,8 @@ html:has(.web-book dialog[open]) { overflow:hidden }
   .mini-look-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:8px }
   #today-looks { grid-template-columns:1fr }
   #today-looks .mini-look .flatlay { max-height:240px }
-  .search-trigger { min-height:36px }
+  .search-trigger,.language-menu summary { min-height:36px }
+  .language-menu summary { min-width:36px }
   .home-hero { grid-template-columns:1fr;margin-top:15px;min-height:auto }
   .hero-copy { padding:26px 22px 24px }
   .hero-copy h1 { max-width:12ch;font-size:clamp(3.2rem,12vw,5rem);margin:11px 0 13px }

@@ -8,10 +8,12 @@ const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf
   '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.avif':'image/avif', '.pdf':'application/pdf' };
 const allowed = ['/output/','/src/','/assets/wardrobe/','/assets/moodboard/','/assets/shopping/','/references/pinterest/','/references/instagram/'];
 const port = Number(process.env.STYLEBOOK_PORT ?? 4173);
+const pages = { '/':'/output/index.html', '/uk.html':'/output/uk.html',
+  '/print.html':'/output/print.html', '/print-uk.html':'/output/print-uk.html' };
 http.createServer(async (req,res) => {
   try {
     const url = new URL(req.url,'http://127.0.0.1');
-    const pathname = url.pathname==='/' ? '/output/index.html' : decodeURIComponent(url.pathname);
+    const pathname = pages[url.pathname] ?? decodeURIComponent(url.pathname);
     const path = resolve(root,`.${pathname}`);
     const finalPath = path.slice(root.length).split(sep).join('/');
     if (!['GET','HEAD'].includes(req.method) || !path.startsWith(root+sep) || !allowed.some(prefix=>finalPath.startsWith(prefix)) || !mime[extname(path)]) throw Error('Not found');

@@ -1,6 +1,6 @@
 # The Effortless Edit
 
-A wardrobe and outfit planner that turns structured wardrobe data into an interactive lookbook and a printable PDF. This portfolio edition uses a fictional wardrobe, original garment illustrations, and Ukrainian UI copy.
+A wardrobe and outfit planner that turns structured wardrobe data into an interactive lookbook and a printable PDF. This portfolio edition uses a fictional wardrobe and original garment illustrations. The demo opens in English, with Ukrainian available from the header menu.
 
 [Open the live demo](https://katerynakanivets.github.io/stylebook-demo/)
 
@@ -24,10 +24,10 @@ To generate a PDF, run `npx playwright install chromium` and `npm run pdf`. The 
 
 ## How it works
 
-- `scripts/demo-data.mjs` generates the sample inputs. `src/load.mjs` loads and joins garments, outfits, and seasonal collections into a shared model.
+- `scripts/demo-data.mjs` provides the sample inputs in each language. `src/load.mjs` joins garments, outfits, and seasonal collections into a shared model.
 - `src/outfit-picks.mjs` ranks outfit suggestions using weather, occasion, garment compatibility, and overlap between outfits.
 - `src/views.mjs` renders separate web and print layouts. Plain JavaScript handles filters, search, detail dialogs, ratings, and shopping status. Playwright renders the print layout as a PDF.
 
-The public edition builds entirely from its bundled examples. Generated inputs and exports are ignored by Git.
+The public edition builds entirely from its bundled examples. Build outputs are ignored by Git.
 
 GitHub Actions runs `npm run build:pages` on pushes to `main` and deploys the static web and print layouts, browser scripts, styles, and demo illustrations to GitHub Pages.

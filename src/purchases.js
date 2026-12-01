@@ -1,4 +1,8 @@
+import { translator } from './language.js';
+
 (() => {
+  const language = document.documentElement.lang;
+  const t = translator(language);
   const form=document.querySelector('#wish-filter');
   const controls=[...document.querySelectorAll('[data-purchase]')];
   const cards=[...document.querySelectorAll('[data-wish]')];
@@ -11,14 +15,14 @@
   const list=document.getElementById('purchase-list');
   const message=document.getElementById('purchase-message');
   const empty=document.getElementById('wish-empty');
-  const normalize=value=>value.toLocaleLowerCase('uk').replace(/[’'ʼ`]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const normalize=value=>value.toLocaleLowerCase(language).replace(/[’'ʼ`]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const indices=new Map(cards.map(card=>[card,normalize(card.dataset.search)]));
   const initial=JSON.parse(settings.value);
   let state={budgetEUR:null,records:{}};
 
   function merge(data, allowBudget=true) {
     if (!data || typeof data!=='object' || Array.isArray(data) || !data.records || typeof data.records!=='object') {
-      throw Error('Файл не містить журналу покупок.');
+      throw Error(t('This file does not contain a shopping log.', 'Файл не містить журналу покупок.'));
     }
     if (allowBudget && (data.budgetEUR===null || Number.isFinite(data.budgetEUR) && data.budgetEUR>=0)) {
       state.budgetEUR=data.budgetEUR;
@@ -36,7 +40,7 @@
 
   function save() {
     try { localStorage.setItem(key,JSON.stringify(state)); }
-    catch { message.textContent='Збереження в браузері недоступне. Завантаж JSON, щоб зберегти позначки.'; }
+    catch { message.textContent=t('Browser storage is unavailable. Download the JSON file to save your statuses.', 'Збереження в браузері недоступне. Завантаж JSON, щоб зберегти позначки.'); }
   }
   function filter() {
     const { search,season,category,tier,status,stage,budget,unknown }=Object.fromEntries(new FormData(form));
@@ -55,7 +59,7 @@
       const tierCards=[...tier.querySelectorAll('[data-wish]')];
       tier.hidden=tierCards.length>0&&tierCards.every(card=>card.hidden);
     }
-    form.querySelector('output').value=`Знайдено: ${count}`;
+    form.querySelector('output').value=`${t('Found', 'Знайдено')}: ${count}`;
     empty.hidden=count!==0;
   }
   function refresh() {
@@ -74,7 +78,7 @@
     }
     if(!list.childElementCount) {
       const row=document.createElement('li');
-      row.textContent='Позначок іще немає.';
+      row.textContent=t('No statuses yet.', 'Позначок іще немає.');
       list.append(row);
     }
     for(const shortlist of lookbookLists) {
@@ -113,12 +117,12 @@
     const file=input.files[0];
     if(!file) return;
     try {
-      if(file.size>1000000) throw Error('Файл завеликий.');
+      if(file.size>1000000) throw Error(t('The file is too large.', 'Файл завеликий.'));
       merge(JSON.parse(await file.text()));
-      message.textContent='Позначки імпортовано.';
+      message.textContent=t('Statuses imported.', 'Позначки імпортовано.');
       save();
       refresh();
-    } catch { message.textContent='Не вдалося імпортувати JSON із позначками.'; }
+    } catch { message.textContent=t('Could not import shopping statuses from the JSON file.', 'Не вдалося імпортувати JSON із позначками.'); }
     input.value='';
   });
   function revealAnchor() {

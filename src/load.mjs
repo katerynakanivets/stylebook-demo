@@ -2,10 +2,10 @@ import { readdir } from 'node:fs/promises';
 import { assets, byId, groupFor, read } from './model.mjs';
 import { loadSeasonal, outfitSuggestions } from './seasonal.mjs';
 
-export async function loadBook() {
+export async function loadBook(readData = read) {
   const [wardrobe, overrides, audit, outfits, feedback, profile, palette, shopping, images, seasonal, pinterest, winter] = await Promise.all([
-    ...['wardrobe','overrides','audit','outfits','feedback','profile','palette','shopping'].map(read),
-    assets(),loadSeasonal(),read("pinterest"),read("winter")
+    ...['wardrobe','overrides','audit','outfits','feedback','profile','palette','shopping'].map(readData),
+    assets(),loadSeasonal(readData),readData("pinterest"),readData("winter")
   ]);
   const duplicates = new Map(Object.entries(overrides).filter(([,item])=>item.duplicateOf).map(([id,item])=>[id,item.duplicateOf]));
   const pieces = [...wardrobe.pieces,...seasonal.localPieces.filter(item=>!item.fitsId)]
