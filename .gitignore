@@ -1,0 +1,10 @@
+/data/
+/output/
+/references/
+/assets/*
+!/assets/wardrobe/
+/assets/wardrobe/*
+!/assets/wardrobe/demo-*.png
+/node_modules
+.env*
+.DS_Store

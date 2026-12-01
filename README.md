@@ -1,0 +1,29 @@
+# The Effortless Edit
+
+A wardrobe and outfit planner that turns structured wardrobe data into an interactive lookbook and a printable PDF. This portfolio edition uses a fictional wardrobe, original garment illustrations, and Ukrainian UI copy.
+
+![Lookbook homepage with illustrated garments and the outfit planner](docs/home.png)
+
+![Outfit catalog with illustrated flat lays and filters](docs/outfits.png)
+
+## Run locally
+
+Requires Node.js 22 or later.
+
+```sh
+npm ci
+npm run build
+npm run preview
+```
+
+Open <http://127.0.0.1:4173>. Try filtering the wardrobe by category, opening an outfit to inspect its pieces, or selecting the weather for daily outfit suggestions. Outfit ratings and shopping statuses persist in the current browser.
+
+To generate a PDF, run `npx playwright install chromium` and `npm run pdf`. The PDF is written to `output/the-effortless-edit-vol-01.pdf`.
+
+## How it works
+
+- `scripts/demo-data.mjs` generates the sample inputs. `src/load.mjs` loads and joins garments, outfits, and seasonal collections into a shared model.
+- `src/outfit-picks.mjs` ranks outfit suggestions using weather, occasion, garment compatibility, and overlap between outfits.
+- `src/views.mjs` renders separate web and print layouts. Plain JavaScript handles filters, search, detail dialogs, ratings, and shopping status. Playwright renders the print layout as a PDF.
+
+The public edition builds entirely from its bundled examples. Generated inputs and exports are ignored by Git.
