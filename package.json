@@ -6,6 +6,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
     "preview": "node scripts/preview.mjs",
     "pdf": "node scripts/pdf.mjs"
   },

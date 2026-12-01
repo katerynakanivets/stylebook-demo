@@ -2,6 +2,8 @@
 
 A wardrobe and outfit planner that turns structured wardrobe data into an interactive lookbook and a printable PDF. This portfolio edition uses a fictional wardrobe, original garment illustrations, and Ukrainian UI copy.
 
+[Open the live demo](https://katerynakanivets.github.io/stylebook-demo/)
+
 ![Lookbook homepage with illustrated garments and the outfit planner](docs/home.png)
 
 ![Outfit catalog with illustrated flat lays and filters](docs/outfits.png)
@@ -27,3 +29,5 @@ To generate a PDF, run `npx playwright install chromium` and `npm run pdf`. The 
 - `src/views.mjs` renders separate web and print layouts. Plain JavaScript handles filters, search, detail dialogs, ratings, and shopping status. Playwright renders the print layout as a PDF.
 
 The public edition builds entirely from its bundled examples. Generated inputs and exports are ignored by Git.
+
+GitHub Actions runs `npm run build:pages` on pushes to `main` and deploys the static web and print layouts, browser scripts, styles, and demo illustrations to GitHub Pages.
